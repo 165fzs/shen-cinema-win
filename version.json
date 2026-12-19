@@ -1,8 +1,8 @@
 {
-  "version": "1.1.0",
-  "zipUrl": "https://github.com/165fzs/shen-cinema-win/releases/download/v1.1.0/ShenCinema-Win-x64-1.1.0.zip",
-  "sha256": "42ba07cd31521e6523f724f71582b7f7f080b634f5059d04dbc9d38f46adc9eb",
-  "size": 165165472,
+  "version": "1.2.0",
+  "zipUrl": "https://github.com/165fzs/shen-cinema-win/releases/download/v1.2.0/ShenCinema-Win-x64-1.2.0.zip",
+  "sha256": "7c00a797d688bccab1cee5bba0b734340b9ed664f07f242efa3ed53f2d31d7b6",
+  "size": 164625238,
   "publishedAt": "2026-12-19",
-  "notes": "神的专属影院 v1.1.0：网站与客户端统一改名「神的专属影院」；新增播放倍速 0.5x–3x（双方同步）、播放键旁「下一集」按钮、跳过开头/跳过片尾快捷开关与秒数设置、默认满屏拉伸；内置 34 个在线站点资源库；继续内置 MPV 超清引擎、网页版房间互通、默认 20 人上限、下载位置自选、缓存清理与自动同步更新。"
+  "notes": "神的专属影院 v1.2.0：网页版与 Windows 客户端同步升级云端影视采集聚合（31 个实测可用苹果CMS V10 源、16 路并发、直连/中转自动换线、5 分钟搜索缓存、后台健康检查、按需加载选集、gzip 压缩返回）；搜片更快更稳，桥接不可用时自动退回浏览器兜底；保留 MPV 超清引擎、房间互通、倍速/下一集/跳过开关、资源库与自动更新。"
 }
