@@ -1,6 +1,6 @@
 # 神的专属影院 · 三端 App 预留协议（Android / iOS / Windows）
 
-> 现状：网页版已经在 Android / iOS / Windows 浏览器统一适配；**Windows 客户端 v1.2.0（神的专属影院）已完成**（Electron 壳 + 内置 MPV 超清引擎，加载同一套网页与房间协议，Win 与网页用户可互相进房）。Android / iOS 原生 App 后期再做，协议继续预留。这份文档统一记录通信协议、账号资料和三端入口，以后做移动 App 可以直接复用同一套云端桥接、房间和聊天记录。
+> 现状：网页版已经在 Android / iOS / Windows 浏览器统一适配；**Windows 客户端 v1.2.1（神的专属影院）已完成**（Electron 壳 + 内置 MPV 超清引擎，加载同一套网页与房间协议，Win 与网页用户可互相进房）。Android / iOS 原生 App 后期再做，协议继续预留。这份文档统一记录通信协议、账号资料和三端入口，以后做移动 App 可以直接复用同一套云端桥接、房间和聊天记录。
 
 ## 1. 总体架构
 
@@ -63,17 +63,19 @@
 - `vod_detail` `{keys:[detailKey...]}` → `{details:{key: [{label,url}...]}}`；点开影片时按需加载选集，避免搜索阶段传输大量选集数据
 - `vod_sources_status` `{}` → `{total, healthy, workers, cacheTtl, sources:[...]}`；查看云端聚合源健康状态
 
-### 当前同步能力补充（v1.2.0）
+### 当前同步能力补充（v1.2.1）
 
 - 一起看 `state` / `select` / `sync(rate)` / 房主心跳均携带 `rate`（播放倍速 0.5x–3x），双方同步；新加入者自动应用当前倍速
 - 播放键旁「下一集」、播放卡片与设置里的「跳过开头 / 跳过片尾」开关随 `select` 同步切换
 - 默认画面为满屏拉伸；设置与播放器可切回原始屏幕
 - 搜索区内置「资源库」34 个在线站点，数据内联在前端，不依赖外部抓取
 - 云端采集聚合：31 个实测可用苹果CMS V10 片源、16 路并发、直连/中转自动换线、5 分钟搜索缓存、后台健康检查；前端保留浏览器直连兜底；Windows 客户端与网页版同步更新
+- 音乐搜索（v1.2.1）：`music_online_search` 首次失败自动 1 秒后重试；已选平台 0 结果时自动改搜全网；云端 `bridge_watchdog_loop.sh` 常驻看护 `bridge.py`
+- MPV 独立窗口（v1.2.1）：`--force-window=immediate --ontop=yes --vo=gpu-next,gpu,direct3d,sdl --gpu-api=auto`，打开时主窗口最小化，关闭后恢复； `desktop:mpv-closed` 回传 `{code,signal}`
 
 ## 6. 三端 App 接入路径
 
-1. **Windows 客户端 v1.2.0（神的专属影院）已实现**：Electron 壳加载网页版同一套 `index.html`，启动时从 `https://raw.githubusercontent.com/165fzs/shen-cinema/main/index.html` 同步最新网页功能（失败回退本地缓存/包内副本），因此与网页版共用同一套 MQTT 房间、聊天和云端桥接协议，Win 与网页用户可互相进房。安装包为便携 zip，内置 `mpv.exe` 作为 MPV 超清引擎（独立窗口打开，暂停网页端视频，关闭后可继续房间播放）。客户端版本更新仓库：`165fzs/shen-cinema-win`；客户端与网站已统一改名为「神的专属影院」，`version.json` 提供 `version / zipUrl / sha256 / notes`；设置包含下载位置自选、缓存查看与清理、自动同步更新开关、手动检查/立即更新。Win 端邀请链接基址统一用 `https://165fzs.github.io/shen-cinema/?code=<6位码>&guest=1`。
+1. **Windows 客户端 v1.2.1（神的专属影院）已实现**：Electron 壳加载网页版同一套 `index.html`，启动时从 `https://raw.githubusercontent.com/165fzs/shen-cinema/main/index.html` 同步最新网页功能（失败回退本地缓存/包内副本），因此与网页版共用同一套 MQTT 房间、聊天和云端桥接协议，Win 与网页用户可互相进房。安装包为便携 zip，内置 `mpv.exe` 作为 MPV 超清引擎（独立窗口置顶立即创建、自动回退多种视频输出驱动；打开时自动暂停网页端视频并最小化主窗口，播放期间屏蔽网页恢复播放避免双声，关闭后恢复主窗口）。客户端版本更新仓库：`165fzs/shen-cinema-win`；客户端与网站已统一改名为「神的专属影院」，`version.json` 提供 `version / zipUrl / sha256 / notes`；设置包含下载位置自选、缓存查看与清理、自动同步更新开关、手动检查/立即更新。Win 端邀请链接基址统一用 `https://165fzs.github.io/shen-cinema/?code=<6位码>&guest=1`。
 2. Android / iOS 原生 App 后期再做；两端只需实现 MQTT 3.1.1 客户端 + 与网页相同的消息结构，即可直接连入现有房间和云端桥接，不需要改服务端。
 3. 房间入口统一：6 位验证码或邀请参数 `code`；昵称、头像、platform 走 `profile` 消息；聊天走 archive topic，自动沿用共享盘历史。
 4. 建议每端维护：`clientId`（持久化）、`myName`、`myAvatar`（160×160 JPEG data URL）、`archiveId`（房主本地生成并随 `state` 下发）。
