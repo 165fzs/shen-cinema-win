@@ -1,8 +1,8 @@
 {
-  "version": "1.2.1",
-  "zipUrl": "https://github.com/165fzs/shen-cinema-win/releases/download/v1.2.1/ShenCinema-Win-x64-1.2.1.zip",
-  "sha256": "f96447de6f59828914054b06d546e614a74667ce9fcbfbaf0dba1c5781f7af46",
-  "size": 164626637,
-  "publishedAt": "2026-12-19",
-  "notes": "神的专属影院 v1.2.1：修复 Win 客户端 MPV 独立窗口看不见/后台有声/与网页双声重叠；MPV 立即建窗并置顶、自动回退视频输出驱动、打开自动最小化主窗口/关闭恢复、MPV 期间强制暂停网页视频和音乐并屏蔽恢复播放；修复一起听搜歌找不到：云端桥接常驻看护、搜索自动重试、所选平台 0 结果自动改搜全网；网页版同步更新。"
+  "version": "1.2.2",
+  "zipUrl": "https://github.com/165fzs/shen-cinema-win/releases/download/v1.2.2/ShenCinema-Win-x64-1.2.2.zip",
+  "sha256": "61aebdc2b709bef2df6140111376e986e30936933955fbe9ae2ec494c3c2036a",
+  "size": 203875950,
+  "publishedAt": "2026-12-20",
+  "notes": "神的专属影院 v1.2.2：接入 Kazumi 开源 Anime4K 超分着色器（效率档 S+M / 质量档 VL）与 Kazumi 解码缓存参数（1500MiB 大缓冲、临时目录磁盘缓存、HLS 直读、scaletempo2），Windows 设置里可选 MPV 超分档位；网页与安卓同步升级线路画质探测为分辨率+码率+编码+帧率综合排序（高码率优先并显示码率），网络与硬解允许时直接 1080P 起播；Win 包补齐离线 vendor 资源。"
 }
